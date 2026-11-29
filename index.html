@@ -28,7 +28,7 @@
             line-height: 1.5;
         }
         .container { max-width: 1040px; margin: 0 auto; }
-        
+
         /* Header */
         .header {
             display: flex;
@@ -175,6 +175,7 @@
             color: #fff;
             flex-shrink: 0;
         }
+        .test-status.failed { background: #da3633; }
         .test-name {
             font-weight: 600;
             font-size: 14px;
@@ -213,7 +214,7 @@
         .test-card.expanded .test-details { display: block; }
         .test-card.expanded .test-toggle .arrow { transform: rotate(180deg); }
         .arrow { transition: transform 0.2s ease; display: inline-block; }
-        
+
         .detail-block { margin-bottom: 12px; }
         .detail-block:last-child { margin-bottom: 0; }
         .detail-label {
@@ -290,11 +291,11 @@
         </div>
         <div class="card purple">
             <div class="title">Zero-Copy Speedup</div>
-            <div class="num">3.3x ⚡</div>
+            <div class="num">3.8x ⚡</div>
         </div>
         <div class="card info">
             <div class="title">Total Runtime</div>
-            <div class="num">0.062s</div>
+            <div class="num">0.072s</div>
         </div>
     </div>
 
@@ -304,14 +305,14 @@
         <div class="bench-grid">
             <div class="bench-card">
                 <div class="metric-name">Single-Copy (Standard memcpy)</div>
-                <div class="metric-val">138.99 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
-                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>7.2 ns</strong> per message</div>
+                <div class="metric-val">95.20 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
+                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>10.5 ns</strong> per message</div>
             </div>
             <div class="bench-card highlight">
-                <div class="badge-speedup">3.3x FASTER</div>
+                <div class="badge-speedup">3.8x FASTER</div>
                 <div class="metric-name" style="color: var(--success);">Zero-Copy (reserve() & commit())</div>
-                <div class="metric-val" style="color: var(--success);">455.78 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
-                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>2.2 ns</strong> per message (0 copies)</div>
+                <div class="metric-val" style="color: var(--success);">362.55 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
+                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>2.8 ns</strong> per message (0 copies)</div>
             </div>
         </div>
     </div>
@@ -322,7 +323,7 @@
         <div class="sys-grid">
             <div class="sys-item"><span class="k">Operating System:</span> <span class="v">Ubuntu 26.04.1 LTS</span></div>
             <div class="sys-item"><span class="k">Linux Kernel:</span> <span class="v">Linux 7.0.0-1020-azure</span></div>
-            <div class="sys-item"><span class="k">CPU Model:</span> <span class="v">AMD EPYC 9V74 80-Core Processor</span></div>
+            <div class="sys-item"><span class="k">CPU Model:</span> <span class="v">AMD EPYC 7763 64-Core Processor</span></div>
             <div class="sys-item"><span class="k">Logical Cores:</span> <span class="v">4 cores (x86_64)</span></div>
             <div class="sys-item"><span class="k">Cache Line Sizing:</span> <span class="v">64 bytes (0 False Sharing)</span></div>
             <div class="sys-item"><span class="k">Compiler Build:</span> <span class="v">g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0</span></div>
@@ -333,17 +334,17 @@
     <div class="filter-section">
         <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search any test, keyword (e.g. futex, zero-copy, backpressure)..." onkeyup="filterTests()">
         <div class="filter-pills">
-            <button class="filter-pill active" onclick="filterCategory('All')">All</button><button class="filter-pill " onclick="filterCategory('Backpressure')">Backpressure</button><button class="filter-pill " onclick="filterCategory('Concurrency')">Concurrency</button><button class="filter-pill " onclick="filterCategory('Data Integrity')">Data Integrity</button><button class="filter-pill " onclick="filterCategory('Guaranteed Delivery')">Guaranteed Delivery</button><button class="filter-pill " onclick="filterCategory('Kernel Futex')">Kernel Futex</button><button class="filter-pill " onclick="filterCategory('Lock-Free Queue')">Lock-Free Queue</button><button class="filter-pill " onclick="filterCategory('Memory Alignment')">Memory Alignment</button><button class="filter-pill " onclick="filterCategory('Multi-Process IPC')">Multi-Process IPC</button><button class="filter-pill " onclick="filterCategory('POSIX Shared Memory')">POSIX Shared Memory</button><button class="filter-pill " onclick="filterCategory('RAII & Lifetime')">RAII & Lifetime</button><button class="filter-pill " onclick="filterCategory('SDK Architecture')">SDK Architecture</button><button class="filter-pill " onclick="filterCategory('SDK Integration')">SDK Integration</button><button class="filter-pill " onclick="filterCategory('Zero-Copy')">Zero-Copy</button>
+            <button class="filter-pill active" onclick="filterCategory('All')">All</button><button class="filter-pill " onclick="filterCategory('Backpressure')">Backpressure</button><button class="filter-pill " onclick="filterCategory('Concurrency')">Concurrency</button><button class="filter-pill " onclick="filterCategory('Data Integrity')">Data Integrity</button><button class="filter-pill " onclick="filterCategory('Guaranteed Delivery')">Guaranteed Delivery</button><button class="filter-pill " onclick="filterCategory('Kernel Futex')">Kernel Futex</button><button class="filter-pill " onclick="filterCategory('Lock-Free Queue')">Lock-Free Queue</button><button class="filter-pill " onclick="filterCategory('Memory Alignment')">Memory Alignment</button><button class="filter-pill " onclick="filterCategory('Multi-Process IPC')">Multi-Process IPC</button><button class="filter-pill " onclick="filterCategory('POSIX Shared Memory')">POSIX Shared Memory</button><button class="filter-pill " onclick="filterCategory('RAII &amp; Lifetime')">RAII &amp; Lifetime</button><button class="filter-pill " onclick="filterCategory('SDK Architecture')">SDK Architecture</button><button class="filter-pill " onclick="filterCategory('SDK Integration')">SDK Integration</button><button class="filter-pill " onclick="filterCategory('Zero-Copy')">Zero-Copy</button>
         </div>
     </div>
 
     <!-- Detailed Test Accordion List -->
     <div id="testList">
-    
+        
         <div class="test-card" data-category="Memory Alignment" data-search="memorylayouttest.cachelinealignmentandsizes enforces 64-byte cpu cache line alignment for ipcheader (192b) and slot (64b) to eliminate false sharing. sizeof(slot) == 64, sizeof(ipcheader) % 64 == 0, alignof(slot) == 64, alignof(ipcheader) == 64.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">MemoryLayoutTest.CacheLineAlignmentAndSizes</span>
                     <span class="test-tag" style="color: #a371f7; border-color: #a371f7; background: #a371f71a;">Memory Alignment</span>
                 </div>
@@ -363,15 +364,15 @@
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
-                    <div class="detail-content">L1/L2 Cache Line boundary enforcement (MESI/MOESI protocol). Assures producer and consumer write to isolated cache lines so cores never invalidate each other's L1 cache.</div>
+                    <div class="detail-content">L1/L2 Cache Line boundary enforcement (MESI/MOESI protocol). Assures producer and consumer write to isolated cache lines so cores never invalidate each other&#x27;s L1 cache.</div>
                 </div>
             </div>
         </div>
-            
-        <div class="test-card" data-category="POSIX Shared Memory" data-search="shmregiontest.createandmapsuccessfully creates, truncates to 65kb, and maps a dedicated posix shared memory segment into virtual memory via /dev/shm. shm_open(o_creat | o_rdwr, 0666) -> ftruncate(shm_size) -> mmap(map_shared). valid non-null virtual pointer returned.">
+
+        <div class="test-card" data-category="POSIX Shared Memory" data-search="shmregiontest.createandmapsuccessfully creates, truncates to 65kb, and maps a dedicated posix shared memory segment into virtual memory via /dev/shm. shm_open(o_creat | o_excl | o_rdwr, 0666) -&gt; ftruncate(shm_size) -&gt; mmap(map_shared). valid non-null virtual pointer returned.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">ShmRegionTest.CreateAndMapSuccessfully</span>
                     <span class="test-tag" style="color: #238636; border-color: #238636; background: #2386361a;">POSIX Shared Memory</span>
                 </div>
@@ -387,7 +388,7 @@
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">🛡️ Low-Level Invariant Enforced</div>
-                    <div class="detail-content"><code>shm_open(O_CREAT | O_RDWR, 0666) -> ftruncate(SHM_SIZE) -> mmap(MAP_SHARED). Valid non-null virtual pointer returned.</code></div>
+                    <div class="detail-content"><code>shm_open(O_CREAT | O_EXCL | O_RDWR, 0666) -&gt; ftruncate(SHM_SIZE) -&gt; mmap(MAP_SHARED). Valid non-null virtual pointer returned.</code></div>
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
@@ -395,11 +396,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="POSIX Shared Memory" data-search="shmregiontest.opennonexistentthrows attempts to attach to an uninitialized channel name and verifies clean exception safety without leaking file descriptors. throws std::system_error with errno == enoent. exception-safe raii ensures zero descriptor leaks.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">ShmRegionTest.OpenNonExistentThrows</span>
                     <span class="test-tag" style="color: #238636; border-color: #238636; background: #2386361a;">POSIX Shared Memory</span>
                 </div>
@@ -423,13 +424,13 @@
                 </div>
             </div>
         </div>
-            
-        <div class="test-card" data-category="RAII & Lifetime" data-search="shmregiontest.moveconstructortransfersownership validates c++ move semantics (shmregion&&), verifying original object is disarmed and destination assumes unique ownership. move-only semantics (= delete on copy). prevents catastrophic double-munmap() or double-close() on destruction.">
+
+        <div class="test-card" data-category="RAII &amp; Lifetime" data-search="shmregiontest.moveconstructortransfersownership validates c++ move semantics (shmregion&amp;&amp;), verifying original object is disarmed and destination assumes unique ownership. move-only semantics (= delete on copy). prevents catastrophic double-munmap() or double-close() on destruction.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">ShmRegionTest.MoveConstructorTransfersOwnership</span>
-                    <span class="test-tag" style="color: #f0883e; border-color: #f0883e; background: #f0883e1a;">RAII & Lifetime</span>
+                    <span class="test-tag" style="color: #f0883e; border-color: #f0883e; background: #f0883e1a;">RAII &amp; Lifetime</span>
                 </div>
                 <div class="test-right">
                     <span class="test-time">0.s</span>
@@ -439,7 +440,7 @@
             <div class="test-details">
                 <div class="detail-block">
                     <div class="detail-label">🎯 What This Actually Tests</div>
-                    <div class="detail-content">Validates C++ move semantics (ShmRegion&&), verifying original object is disarmed and destination assumes unique ownership.</div>
+                    <div class="detail-content">Validates C++ move semantics (ShmRegion&amp;&amp;), verifying original object is disarmed and destination assumes unique ownership.</div>
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">🛡️ Low-Level Invariant Enforced</div>
@@ -451,11 +452,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="POSIX Shared Memory" data-search="shmregiontest.createthrowseexistifalreadyexists ensures shmregion::create() uses o_excl and throws eexist rather than clobbering an active or stale /dev/shm segment. shm_open(o_creat | o_excl | o_rdwr) fails atomically with eexist if channel already exists.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">ShmRegionTest.CreateThrowsEExistIfAlreadyExists</span>
                     <span class="test-tag" style="color: #238636; border-color: #238636; background: #2386361a;">POSIX Shared Memory</span>
                 </div>
@@ -479,11 +480,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="POSIX Shared Memory" data-search="shmregiontest.createorreplacecleansupstalesegment simulates an orphaned /dev/shm segment left by a crashed producer and verifies create_or_replace() safely unlinks and recreates it. normal create() refuses to overwrite stale shm; create_or_replace() explicitly unlinks and re-initializes exclusively.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">ShmRegionTest.CreateOrReplaceCleansUpStaleSegment</span>
                     <span class="test-tag" style="color: #238636; border-color: #238636; background: #2386361a;">POSIX Shared Memory</span>
                 </div>
@@ -507,11 +508,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Lock-Free Queue" data-search="ringbuffertest.emptyqueuereturnsfalse asserts that non-blocking reads on a freshly created ring buffer return false immediately without blocking. write_index == read_index == 0. queue is strictly empty; 0 slots available.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">RingBufferTest.EmptyQueueReturnsFalse</span>
                     <span class="test-tag" style="color: #58a6ff; border-color: #58a6ff; background: #58a6ff1a;">Lock-Free Queue</span>
                 </div>
@@ -531,15 +532,15 @@
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
-                    <div class="detail-content">header->write_index.load(std::memory_order_relaxed) executes in a single L1 cache cycle (~0.5ns) with 0 bus locks.</div>
+                    <div class="detail-content">header-&gt;write_index.load(std::memory_order_relaxed) executes in a single L1 cache cycle (~0.5ns) with 0 bus locks.</div>
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Lock-Free Queue" data-search="ringbuffertest.writeandreadsinglemessage writes a single message, verifies atomic write_index advance, and consumes the message with exact payload equality. write_index advances by 1 via store(release). consumer acquires via load(acquire) with 100% memory synchronization.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">RingBufferTest.WriteAndReadSingleMessage</span>
                     <span class="test-tag" style="color: #58a6ff; border-color: #58a6ff; background: #58a6ff1a;">Lock-Free Queue</span>
                 </div>
@@ -563,11 +564,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Backpressure" data-search="ringbuffertest.bufferfullpreventsoverrun writes 1,024 consecutive messages to completely saturate capacity, verifying slot 1,025 is rejected without clobbering data. capacity strictly capped at ring_buffer_capacity (1024). overwriting unread consumer data is mathematically impossible.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">RingBufferTest.BufferFullPreventsOverrun</span>
                     <span class="test-tag" style="color: #da3633; border-color: #da3633; background: #da36331a;">Backpressure</span>
                 </div>
@@ -587,15 +588,15 @@
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
-                    <div class="detail-content">Bitmask bound check: write_index - cached_read_index >= CAPACITY. Fast-path check executes with zero cross-core cache snooping.</div>
+                    <div class="detail-content">Bitmask bound check: write_index - cached_read_index &gt;= CAPACITY. Fast-path check executes with zero cross-core cache snooping.</div>
                 </div>
             </div>
         </div>
-            
-        <div class="test-card" data-category="Lock-Free Queue" data-search="ringbuffertest.wraparoundintegrity streams and drains 5,000 messages across a 1,024-slot circular buffer, verifying seamless power-of-2 index wrap-around. slot index computed as 'index & (capacity - 1)' wraps continuously without boundary stalls or integer overflow issues.">
+
+        <div class="test-card" data-category="Lock-Free Queue" data-search="ringbuffertest.wraparoundintegrity streams and drains 5,000 messages across a 1,024-slot circular buffer, verifying seamless power-of-2 index wrap-around. slot index computed as &#x27;index &amp; (capacity - 1)&#x27; wraps continuously without boundary stalls or integer overflow issues.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">RingBufferTest.WrapAroundIntegrity</span>
                     <span class="test-tag" style="color: #58a6ff; border-color: #58a6ff; background: #58a6ff1a;">Lock-Free Queue</span>
                 </div>
@@ -611,19 +612,19 @@
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">🛡️ Low-Level Invariant Enforced</div>
-                    <div class="detail-content"><code>Slot index computed as 'index & (CAPACITY - 1)' wraps continuously without boundary stalls or integer overflow issues.</code></div>
+                    <div class="detail-content"><code>Slot index computed as &#x27;index &amp; (CAPACITY - 1)&#x27; wraps continuously without boundary stalls or integer overflow issues.</code></div>
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
-                    <div class="detail-content">Single-cycle CPU bitwise AND (&) replaces expensive multi-cycle integer modulo division instructions.</div>
+                    <div class="detail-content">Single-cycle CPU bitwise AND (&amp;) replaces expensive multi-cycle integer modulo division instructions.</div>
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Data Integrity" data-search="ringbuffertest.randombinarydatawithnullbytes streams arbitrary binary payloads containing embedded \0 null bytes, high ascii characters, and random pseudo-random byte sequences. binary cleanliness: zero reliance on c-string null terminators. length tracked explicitly in slot header.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">RingBufferTest.RandomBinaryDataWithNullBytes</span>
                     <span class="test-tag" style="color: #1f6feb; border-color: #1f6feb; background: #1f6feb1a;">Data Integrity</span>
                 </div>
@@ -647,11 +648,11 @@
                 </div>
             </div>
         </div>
-            
-        <div class="test-card" data-category="Data Integrity" data-search="ringbuffertest.oversizedpayloadclampedgracefully submits a payload exceeding slot::payload size (52 bytes), verifying safe clamping to max capacity without buffer overflow. slot->len = std::min(len, sizeof(slot->payload)). zero memory corruption of adjacent cache lines.">
+
+        <div class="test-card" data-category="Data Integrity" data-search="ringbuffertest.oversizedpayloadclampedgracefully submits a payload exceeding slot::payload size (52 bytes), verifying safe clamping to max capacity without buffer overflow. slot-&gt;len = std::min(len, sizeof(slot-&gt;payload)). zero memory corruption of adjacent cache lines.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">RingBufferTest.OversizedPayloadClampedGracefully</span>
                     <span class="test-tag" style="color: #1f6feb; border-color: #1f6feb; background: #1f6feb1a;">Data Integrity</span>
                 </div>
@@ -667,24 +668,24 @@
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">🛡️ Low-Level Invariant Enforced</div>
-                    <div class="detail-content"><code>slot->len = std::min(len, sizeof(slot->payload)). Zero memory corruption of adjacent cache lines.</code></div>
+                    <div class="detail-content"><code>slot-&gt;len = std::min(len, sizeof(slot-&gt;payload)). Zero memory corruption of adjacent cache lines.</code></div>
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
-                    <div class="detail-content">Hardware boundary protection prevents writing outside of the slot's dedicated 64-byte cache line.</div>
+                    <div class="detail-content">Hardware boundary protection prevents writing outside of the slot&#x27;s dedicated 64-byte cache line.</div>
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Concurrency" data-search="ringbuffertest.concurrentspscstress500k streams 500,000 messages concurrently between two separate threads at maximum speed without locks or mutexes. 100% monotonic sequence order (0 through 499,999). zero dropped messages, zero corrupted bytes, zero deadlocks.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">RingBufferTest.ConcurrentSPSCStress500K</span>
                     <span class="test-tag" style="color: #bc8cff; border-color: #bc8cff; background: #bc8cff1a;">Concurrency</span>
                 </div>
                 <div class="test-right">
-                    <span class="test-time">0.003s</span>
+                    <span class="test-time">0.011s</span>
                     <span class="test-toggle">Details <span class="arrow">▼</span></span>
                 </div>
             </div>
@@ -703,11 +704,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="SDK Architecture" data-search="sdktest.consumerfailsifproducerdoesnotexist consumer throws std::system_error if trying to attach before producer creates the shared memory segment. producer acts as the designated channel creator; consumer acts strictly as client. enforces correct lifecycle sequence.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.ConsumerFailsIfProducerDoesNotExist</span>
                     <span class="test-tag" style="color: #238636; border-color: #238636; background: #2386361a;">SDK Architecture</span>
                 </div>
@@ -731,11 +732,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="SDK Integration" data-search="sdktest.standardsendreceive standard single-copy producer send() and consumer receive() across posix shared memory with automatic sequence id generation. single-copy abstraction: copies user stack buffer into shm, and reads shm into destination slot with exact checksum match.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.StandardSendReceive</span>
                     <span class="test-tag" style="color: #58a6ff; border-color: #58a6ff; background: #58a6ff1a;">SDK Integration</span>
                 </div>
@@ -759,11 +760,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Zero-Copy" data-search="sdktest.truezerocopyreservecommitviasdk producer reserves direct slot* pointer in shared memory, populates fields in-place, and commits; consumer peeks directly with 0 copies. 0 memcpy operations. producer cpu registers store directly into mapped shared memory cache line.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.TrueZeroCopyReserveCommitViaSDK</span>
                     <span class="test-tag" style="color: #3fb950; border-color: #3fb950; background: #3fb9501a;">Zero-Copy</span>
                 </div>
@@ -787,11 +788,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Zero-Copy" data-search="sdktest.zerocopystreammultiplemessages streams a multi-message batch using the two-phase zero-copy reserve()/commit() and peek()/commit() sdk pipeline. continuous in-place publication and consumption without intermediate local buffers or heap allocations.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.ZeroCopyStreamMultipleMessages</span>
                     <span class="test-tag" style="color: #3fb950; border-color: #3fb950; background: #3fb9501a;">Zero-Copy</span>
                 </div>
@@ -815,13 +816,13 @@
                 </div>
             </div>
         </div>
-            
-        <div class="test-card" data-category="RAII & Lifetime" data-search="sdktest.producermovesemantics verifies that ipc::producer can be moved safely via producer(producer&&) while preserving channel ownership and unlinking. default move constructor transfers shm_ and ring_ members in exact declaration order without double-freeing /dev/shm.">
+
+        <div class="test-card" data-category="RAII &amp; Lifetime" data-search="sdktest.producermovesemantics verifies that ipc::producer can be moved safely via producer(producer&amp;&amp;) while preserving channel ownership and unlinking. default move constructor transfers shm_ and ring_ members in exact declaration order without double-freeing /dev/shm.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.ProducerMoveSemantics</span>
-                    <span class="test-tag" style="color: #f0883e; border-color: #f0883e; background: #f0883e1a;">RAII & Lifetime</span>
+                    <span class="test-tag" style="color: #f0883e; border-color: #f0883e; background: #f0883e1a;">RAII &amp; Lifetime</span>
                 </div>
                 <div class="test-right">
                     <span class="test-time">0.s</span>
@@ -831,7 +832,7 @@
             <div class="test-details">
                 <div class="detail-block">
                     <div class="detail-label">🎯 What This Actually Tests</div>
-                    <div class="detail-content">Verifies that ipc::Producer can be moved safely via Producer(Producer&&) while preserving channel ownership and unlinking.</div>
+                    <div class="detail-content">Verifies that ipc::Producer can be moved safely via Producer(Producer&amp;&amp;) while preserving channel ownership and unlinking.</div>
                 </div>
                 <div class="detail-block">
                     <div class="detail-label">🛡️ Low-Level Invariant Enforced</div>
@@ -843,16 +844,16 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Multi-Process IPC" data-search="sdktest.multiprocesscommunicationviafork spawns an independent os process via fork(). parent producer streams messages to child consumer across real process address spaces. validates lock-free spsc communication across completely isolated process page tables and pids.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.MultiProcessCommunicationViaFork</span>
                     <span class="test-tag" style="color: #a371f7; border-color: #a371f7; background: #a371f71a;">Multi-Process IPC</span>
                 </div>
                 <div class="test-right">
-                    <span class="test-time">0.s</span>
+                    <span class="test-time">0.002s</span>
                     <span class="test-toggle">Details <span class="arrow">▼</span></span>
                 </div>
             </div>
@@ -871,11 +872,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Kernel Futex" data-search="sdktest.futexsleepandwakeupafterdelay consumer exhausts 2,000 spin cycles and sleeps in linux kernel on sys_futex; producer wakes it up after 50ms delay with 0% idle cpu. futex_word == 1 causes sys_futex(futex_wait). producer atomic exchange(0) triggers sys_futex(futex_wake).">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.FutexSleepAndWakeupAfterDelay</span>
                     <span class="test-tag" style="color: #f778ba; border-color: #f778ba; background: #f778ba1a;">Kernel Futex</span>
                 </div>
@@ -899,11 +900,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Backpressure" data-search="sdktest.scenariozerocopyreservecommitwithbackpressure fills all 1,024 slots using reserve(), asserts slot 1,025 returns nullptr immediately without blocking, then recovers upon consumer commit. two-phase zero-copy fail-fast non-blocking guarantee. returns nullptr in ~2ns, allowing producer to shed load or buffer.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.ScenarioZeroCopyReserveCommitWithBackpressure</span>
                     <span class="test-tag" style="color: #da3633; border-color: #da3633; background: #da36331a;">Backpressure</span>
                 </div>
@@ -927,11 +928,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Backpressure" data-search="sdktest.scenariotrysendnonblockingbackpressure saturates queue via try_send(), validates message 1,025 returns false immediately without spinning, and recovers after drain. non-blocking fail-fast behavior: prevents thread stalling in real-time game loops, physics engines, and robotics loops.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.ScenarioTrySendNonBlockingBackpressure</span>
                     <span class="test-tag" style="color: #da3633; border-color: #da3633; background: #da36331a;">Backpressure</span>
                 </div>
@@ -955,11 +956,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Guaranteed Delivery" data-search="sdktest.scenarioblockingsendguaranteeddeliveryconcurrent pushes 20,000 messages via blocking send() across concurrent threads while consumer is throttled to force repeated buffer saturation. 100% guaranteed, lossless, strictly sequential delivery of all 20,000 messages with zero lost wakeups and zero deadlocks.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.ScenarioBlockingSendGuaranteedDeliveryConcurrent</span>
                     <span class="test-tag" style="color: #3fb950; border-color: #3fb950; background: #3fb9501a;">Guaranteed Delivery</span>
                 </div>
@@ -983,11 +984,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="SDK Architecture" data-search="sdktest.duplicateproducerthrowseexist verifies constructing a second ipc::producer on an already active channel throws std::system_error (eexist) via o_excl. strictly enforces single-producer ownership on a named channel at the os file descriptor level.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.DuplicateProducerThrowsEExist</span>
                     <span class="test-tag" style="color: #238636; border-color: #238636; background: #2386361a;">SDK Architecture</span>
                 </div>
@@ -1011,11 +1012,11 @@
                 </div>
             </div>
         </div>
-            
+
         <div class="test-card" data-category="Zero-Copy" data-search="sdktest.abortedreservedoesnotdriftsequence calls producer.reserve() without commit(), then reserves and commits a valid message—verifying zero sequence id gaps. seq_ advances strictly inside commit(), keeping sequence numbers gap-free across aborted reservations.">
             <div class="test-header" onclick="toggleDetails(this)">
                 <div class="test-left">
-                    <span class="test-status">PASSED</span>
+                    <span class="test-status ">PASSED</span>
                     <span class="test-name">SDKTest.AbortedReserveDoesNotDriftSequence</span>
                     <span class="test-tag" style="color: #3fb950; border-color: #3fb950; background: #3fb9501a;">Zero-Copy</span>
                 </div>
@@ -1039,35 +1040,29 @@
                 </div>
             </div>
         </div>
-            
-    <!-- Raw Benchmark Log Collapsible -->
-    <details class="raw-log">
-        <summary>📄 View Full Terminal Benchmark Log</summary>
-        <pre>========================================================================
+        <details class="raw-log"><summary>📄 View Full Terminal Benchmark Log</summary><pre>========================================================================
   IPC Performance Benchmark: Single-Copy vs. Zero-Copy                  
   Iterations: 10000000 messages (52 bytes each)                
 ------------------------------------------------------------------------
   [System Environment]
-    CPU Model:    AMD EPYC 9V74 80-Core Processor (4 logical cores)
-    OS & Kernel:  Ubuntu 26.04.1 LTS (Linux 7.0.0-1020-azure x86_64)
+    CPU Model:    AMD EPYC 7763 64-Core Processor (4 logical cores)
+    OS &amp; Kernel:  Ubuntu 26.04.1 LTS (Linux 7.0.0-1020-azure x86_64)
     Architecture: x86_64 | Cache Line: 64 bytes
     Compiler:     GCC 15.2.0
 ========================================================================
 
 [1] Single-Copy (memcpy):
-    Time taken:   0.0719 seconds
-    Throughput:   138.99 Million msg/sec
-    Latency:      7.2 ns per round-trip
+    Time taken:   0.1050 seconds
+    Throughput:   95.20 Million msg/sec
+    Latency:      10.5 ns per round-trip
 
 [2] Zero-Copy (In-Place reserve/commit):
-    Time taken:   0.0219 seconds
-    Throughput:   455.78 Million msg/sec
-    Latency:      2.2 ns per round-trip
+    Time taken:   0.0276 seconds
+    Throughput:   362.55 Million msg/sec
+    Latency:      2.8 ns per round-trip
 
 =========================================================
-</pre>
-    </details>
-        
+</pre></details>
     </div>
 
 </div>
@@ -1110,4 +1105,3 @@
 </script>
 </body>
 </html>
-    

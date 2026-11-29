@@ -33,8 +33,8 @@ Running main() from ./googletest/src/gtest_main.cc
 [ RUN      ] RingBufferTest.OversizedPayloadClampedGracefully
 [       OK ] RingBufferTest.OversizedPayloadClampedGracefully (0 ms)
 [ RUN      ] RingBufferTest.ConcurrentSPSCStress500K
-[       OK ] RingBufferTest.ConcurrentSPSCStress500K (3 ms)
-[----------] 7 tests from RingBufferTest (4 ms total)
+[       OK ] RingBufferTest.ConcurrentSPSCStress500K (11 ms)
+[----------] 7 tests from RingBufferTest (11 ms total)
 
 [----------] 12 tests from SDKTest
 [ RUN      ] SDKTest.ConsumerFailsIfProducerDoesNotExist
@@ -48,7 +48,7 @@ Running main() from ./googletest/src/gtest_main.cc
 [ RUN      ] SDKTest.ProducerMoveSemantics
 [       OK ] SDKTest.ProducerMoveSemantics (0 ms)
 [ RUN      ] SDKTest.MultiProcessCommunicationViaFork
-[       OK ] SDKTest.MultiProcessCommunicationViaFork (0 ms)
+[       OK ] SDKTest.MultiProcessCommunicationViaFork (2 ms)
 [ RUN      ] SDKTest.FutexSleepAndWakeupAfterDelay
 [       OK ] SDKTest.FutexSleepAndWakeupAfterDelay (50 ms)
 [ RUN      ] SDKTest.ScenarioZeroCopyReserveCommitWithBackpressure
@@ -61,8 +61,8 @@ Running main() from ./googletest/src/gtest_main.cc
 [       OK ] SDKTest.DuplicateProducerThrowsEExist (0 ms)
 [ RUN      ] SDKTest.AbortedReserveDoesNotDriftSequence
 [       OK ] SDKTest.AbortedReserveDoesNotDriftSequence (0 ms)
-[----------] 12 tests from SDKTest (58 ms total)
+[----------] 12 tests from SDKTest (59 ms total)
 
 [----------] Global test environment tear-down
-[==========] 25 tests from 4 test suites ran. (62 ms total)
+[==========] 25 tests from 4 test suites ran. (72 ms total)
 [  PASSED  ] 25 tests.
