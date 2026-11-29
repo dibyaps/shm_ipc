@@ -28,10 +28,19 @@ public:
 
     /**
      * @brief Create a brand-new shared memory segment (used by the Producer).
-     * Creates the file in /dev/shm, resizes it, and maps it PROT_READ | PROT_WRITE.
+     * Uses O_EXCL to guarantee exclusive creation and prevent clobbering an active channel.
+     * Throws std::system_error (EEXIST) if the segment already exists.
      */
     static ShmRegion create(const std::string& name, size_t size) {
-        return ShmRegion(name, size, true);
+        return ShmRegion(name, size, true, false);
+    }
+
+    /**
+     * @brief Unlink any stale segment and create a brand-new shared memory segment.
+     * Useful when recovering from an ungraceful previous producer crash (e.g. SIGKILL).
+     */
+    static ShmRegion create_or_replace(const std::string& name, size_t size) {
+        return ShmRegion(name, size, true, true);
     }
 
     /**
@@ -39,7 +48,7 @@ public:
      * Opens the existing file in /dev/shm and maps it into process virtual memory.
      */
     static ShmRegion open(const std::string& name, size_t size) {
-        return ShmRegion(name, size, false);
+        return ShmRegion(name, size, false, false);
     }
 
     // =========================================================================
@@ -141,13 +150,18 @@ private:
     void*       ptr_{MAP_FAILED};   // Virtual address pointer returned by mmap
     bool        is_creator_{false}; // True if this process created the SHM segment
 
-    // Private constructor (enforces using ShmRegion::create() or ShmRegion::open())
-    ShmRegion(const std::string& name, size_t size, bool create_new)
+    // Private constructor (enforces using ShmRegion::create(), create_or_replace(), or open())
+    ShmRegion(const std::string& name, size_t size, bool create_new, bool replace_stale)
         : name_(name), size_(size), is_creator_(create_new) {
+
+        if (create_new && replace_stale) {
+            // Explicitly remove any orphaned /dev/shm segment from a prior crash
+            shm_unlink(name_.c_str());
+        }
 
         int flags = O_RDWR;
         if (create_new) {
-            flags |= O_CREAT; // Create file in /dev/shm if it doesn't exist
+            flags |= O_CREAT | O_EXCL; // Exclusive creation prevents clobbering active SHM
         }
 
         // 1. shm_open: Open or create the POSIX shared memory file

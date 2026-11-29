@@ -47,6 +47,20 @@ TEST_METADATA = {
         "invariant": "Move-only semantics (= delete on copy). Prevents catastrophic double-munmap() or double-close() on destruction.",
         "hardware_mechanism": "Process virtual address pointer transferred in CPU registers without making duplicate kernel syscalls."
     },
+    "ShmRegionTest.CreateThrowsEExistIfAlreadyExists": {
+        "category": "POSIX Shared Memory",
+        "tag_color": "#238636",
+        "summary": "Ensures ShmRegion::create() uses O_EXCL and throws EEXIST rather than clobbering an active or stale /dev/shm segment.",
+        "invariant": "shm_open(O_CREAT | O_EXCL | O_RDWR) fails atomically with EEXIST if channel already exists.",
+        "hardware_mechanism": "Kernel tmpfs atomic dentry creation prevents race conditions between two competing producers."
+    },
+    "ShmRegionTest.CreateOrReplaceCleansUpStaleSegment": {
+        "category": "POSIX Shared Memory",
+        "tag_color": "#238636",
+        "summary": "Simulates an orphaned /dev/shm segment left by a crashed producer and verifies create_or_replace() safely unlinks and recreates it.",
+        "invariant": "Normal create() refuses to overwrite stale SHM; create_or_replace() explicitly unlinks and re-initializes exclusively.",
+        "hardware_mechanism": "Kernel shm_unlink detaches stale tmpfs inode before allocating fresh physical RAM frames."
+    },
     "RingBufferTest.EmptyQueueReturnsFalse": {
         "category": "Lock-Free Queue",
         "tag_color": "#58a6ff",
@@ -165,6 +179,20 @@ TEST_METADATA = {
         "summary": "Pushes 20,000 messages via blocking send() across concurrent threads while consumer is throttled to force repeated buffer saturation.",
         "invariant": "100% guaranteed, lossless, strictly sequential delivery of all 20,000 messages with zero lost wakeups and zero deadlocks.",
         "hardware_mechanism": "Spin loop with portable cpu_pause() instruction reduces CPU pipeline memory-order stalls and power dissipation."
+    },
+    "SDKTest.DuplicateProducerThrowsEExist": {
+        "category": "SDK Architecture",
+        "tag_color": "#238636",
+        "summary": "Verifies constructing a second ipc::Producer on an already active channel throws std::system_error (EEXIST) via O_EXCL.",
+        "invariant": "Strictly enforces Single-Producer ownership on a named channel at the OS file descriptor level.",
+        "hardware_mechanism": "Kernel O_EXCL guarantees atomic exclusivity so two producers cannot corrupt IPCHeader."
+    },
+    "SDKTest.AbortedReserveDoesNotDriftSequence": {
+        "category": "Zero-Copy",
+        "tag_color": "#3fb950",
+        "summary": "Calls producer.reserve() without commit(), then reserves and commits a valid message—verifying zero sequence ID gaps.",
+        "invariant": "seq_ advances strictly inside commit(), keeping sequence numbers gap-free across aborted reservations.",
+        "hardware_mechanism": "write_index remains unchanged on uncommitted reserve(), allowing immediate safe slot reuse."
     }
 }
 
@@ -602,7 +630,7 @@ def generate_reports():
                 Lock-Free SPSC Shared Memory Ring Buffer & High-Level SDK Verification Suite
             </div>
         </div>
-        <div class="badge-live">● 21/21 TESTS PASSING (100%)</div>
+        <div class="badge-live">● {int(total_tests) - int(total_failures)}/{total_tests} TESTS PASSING</div>
     </div>
 
     <!-- Metric KPI Cards -->

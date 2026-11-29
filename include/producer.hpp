@@ -21,14 +21,17 @@ private:
     ShmRegion  shm_;
     RingBuffer ring_;
     uint64_t   seq_{0};
+    bool       has_reserved_{false};
 
 public:
     /**
      * @brief Construct a new Producer for a named channel.
      * @param channel_name POSIX shared memory name (e.g., "/my_channel")
+     * @param replace_stale If true, unlinks any orphaned SHM segment before creating
      */
-    explicit Producer(const std::string& channel_name)
-        : shm_(ShmRegion::create(channel_name, SHM_SIZE)),
+    explicit Producer(const std::string& channel_name, bool replace_stale = false)
+        : shm_(replace_stale ? ShmRegion::create_or_replace(channel_name, SHM_SIZE)
+                             : ShmRegion::create(channel_name, SHM_SIZE)),
           ring_(shm_.get(), true) {} // true = we are the creator (initializes atomics)
 
     // =========================================================================
@@ -49,7 +52,8 @@ public:
     Slot* reserve() {
         Slot* slot = ring_.reserve_write();
         if (slot) {
-            slot->seq = seq_++; // Stamp sequence ID automatically
+            slot->seq = seq_; // Stamp sequence ID; advance only on commit()
+            has_reserved_ = true;
         }
         return slot;
     }
@@ -58,6 +62,10 @@ public:
      * @brief Phase 2 (Zero-Copy): Commit the reserved slot and publish to consumer.
      */
     void commit() {
+        if (has_reserved_) {
+            ++seq_;
+            has_reserved_ = false;
+        }
         ring_.commit_write();
     }
 

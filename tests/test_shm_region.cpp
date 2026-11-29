@@ -59,3 +59,33 @@ TEST_F(ShmRegionTest, MoveConstructorTransfersOwnership) {
     // shm1 must be safely neutralized
     EXPECT_EQ(shm1.get(), MAP_FAILED);
 }
+
+// 4. O_EXCL prevents a second producer from clobbering an active segment
+TEST_F(ShmRegionTest, CreateThrowsEExistIfAlreadyExists) {
+    auto shm1 = ipc::ShmRegion::create(test_name, 4096);
+
+    try {
+        auto shm2 = ipc::ShmRegion::create(test_name, 4096);
+        FAIL() << "Expected std::system_error with EEXIST";
+    } catch (const std::system_error& e) {
+        EXPECT_EQ(e.code().value(), EEXIST);
+    }
+}
+
+// 5. create_or_replace cleanly recovers from a stale/orphaned segment
+TEST_F(ShmRegionTest, CreateOrReplaceCleansUpStaleSegment) {
+    // Simulate a stale /dev/shm segment left behind by a SIGKILL'd producer
+    int stale_fd = shm_open(test_name.c_str(), O_CREAT | O_RDWR, 0666);
+    ASSERT_NE(stale_fd, -1);
+    close(stale_fd);
+
+    // Normal create() must refuse to clobber it
+    EXPECT_THROW({
+        auto shm_fail = ipc::ShmRegion::create(test_name, 4096);
+    }, std::system_error);
+
+    // Explicit create_or_replace() must unlink and recreate cleanly
+    auto shm_ok = ipc::ShmRegion::create_or_replace(test_name, 4096);
+    EXPECT_NE(shm_ok.get(), nullptr);
+    EXPECT_NE(shm_ok.get(), MAP_FAILED);
+}
