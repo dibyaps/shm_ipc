@@ -33,8 +33,8 @@ Running main() from ./googletest/src/gtest_main.cc
 [ RUN      ] RingBufferTest.OversizedPayloadClampedGracefully
 [       OK ] RingBufferTest.OversizedPayloadClampedGracefully (0 ms)
 [ RUN      ] RingBufferTest.ConcurrentSPSCStress500K
-[       OK ] RingBufferTest.ConcurrentSPSCStress500K (11 ms)
-[----------] 7 tests from RingBufferTest (11 ms total)
+[       OK ] RingBufferTest.ConcurrentSPSCStress500K (7 ms)
+[----------] 7 tests from RingBufferTest (7 ms total)
 
 [----------] 12 tests from SDKTest
 [ RUN      ] SDKTest.ConsumerFailsIfProducerDoesNotExist
@@ -48,7 +48,7 @@ Running main() from ./googletest/src/gtest_main.cc
 [ RUN      ] SDKTest.ProducerMoveSemantics
 [       OK ] SDKTest.ProducerMoveSemantics (0 ms)
 [ RUN      ] SDKTest.MultiProcessCommunicationViaFork
-[       OK ] SDKTest.MultiProcessCommunicationViaFork (2 ms)
+[       OK ] SDKTest.MultiProcessCommunicationViaFork (1 ms)
 [ RUN      ] SDKTest.FutexSleepAndWakeupAfterDelay
 [       OK ] SDKTest.FutexSleepAndWakeupAfterDelay (50 ms)
 [ RUN      ] SDKTest.ScenarioZeroCopyReserveCommitWithBackpressure
@@ -56,7 +56,7 @@ Running main() from ./googletest/src/gtest_main.cc
 [ RUN      ] SDKTest.ScenarioTrySendNonBlockingBackpressure
 [       OK ] SDKTest.ScenarioTrySendNonBlockingBackpressure (0 ms)
 [ RUN      ] SDKTest.ScenarioBlockingSendGuaranteedDeliveryConcurrent
-[       OK ] SDKTest.ScenarioBlockingSendGuaranteedDeliveryConcurrent (5 ms)
+[       OK ] SDKTest.ScenarioBlockingSendGuaranteedDeliveryConcurrent (6 ms)
 [ RUN      ] SDKTest.DuplicateProducerThrowsEExist
 [       OK ] SDKTest.DuplicateProducerThrowsEExist (0 ms)
 [ RUN      ] SDKTest.AbortedReserveDoesNotDriftSequence
@@ -64,5 +64,5 @@ Running main() from ./googletest/src/gtest_main.cc
 [----------] 12 tests from SDKTest (59 ms total)
 
 [----------] Global test environment tear-down
-[==========] 25 tests from 4 test suites ran. (72 ms total)
+[==========] 25 tests from 4 test suites ran. (67 ms total)
 [  PASSED  ] 25 tests.

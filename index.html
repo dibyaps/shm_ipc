@@ -291,11 +291,11 @@
         </div>
         <div class="card purple">
             <div class="title">Zero-Copy Speedup</div>
-            <div class="num">3.8x ⚡</div>
+            <div class="num">3.9x ⚡</div>
         </div>
         <div class="card info">
             <div class="title">Total Runtime</div>
-            <div class="num">0.072s</div>
+            <div class="num">0.067s</div>
         </div>
     </div>
 
@@ -305,14 +305,14 @@
         <div class="bench-grid">
             <div class="bench-card">
                 <div class="metric-name">Single-Copy (Standard memcpy)</div>
-                <div class="metric-val">95.20 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
-                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>10.5 ns</strong> per message</div>
+                <div class="metric-val">94.62 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
+                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>10.6 ns</strong> per message</div>
             </div>
             <div class="bench-card highlight">
-                <div class="badge-speedup">3.8x FASTER</div>
+                <div class="badge-speedup">3.9x FASTER</div>
                 <div class="metric-name" style="color: var(--success);">Zero-Copy (reserve() & commit())</div>
-                <div class="metric-val" style="color: var(--success);">362.55 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
-                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>2.8 ns</strong> per message (0 copies)</div>
+                <div class="metric-val" style="color: var(--success);">369.72 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
+                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>2.7 ns</strong> per message (0 copies)</div>
             </div>
         </div>
     </div>
@@ -685,7 +685,7 @@
                     <span class="test-tag" style="color: #bc8cff; border-color: #bc8cff; background: #bc8cff1a;">Concurrency</span>
                 </div>
                 <div class="test-right">
-                    <span class="test-time">0.011s</span>
+                    <span class="test-time">0.007s</span>
                     <span class="test-toggle">Details <span class="arrow">▼</span></span>
                 </div>
             </div>
@@ -853,7 +853,7 @@
                     <span class="test-tag" style="color: #a371f7; border-color: #a371f7; background: #a371f71a;">Multi-Process IPC</span>
                 </div>
                 <div class="test-right">
-                    <span class="test-time">0.002s</span>
+                    <span class="test-time">0.001s</span>
                     <span class="test-toggle">Details <span class="arrow">▼</span></span>
                 </div>
             </div>
@@ -965,7 +965,7 @@
                     <span class="test-tag" style="color: #3fb950; border-color: #3fb950; background: #3fb9501a;">Guaranteed Delivery</span>
                 </div>
                 <div class="test-right">
-                    <span class="test-time">0.005s</span>
+                    <span class="test-time">0.006s</span>
                     <span class="test-toggle">Details <span class="arrow">▼</span></span>
                 </div>
             </div>
@@ -1052,14 +1052,14 @@
 ========================================================================
 
 [1] Single-Copy (memcpy):
-    Time taken:   0.1050 seconds
-    Throughput:   95.20 Million msg/sec
-    Latency:      10.5 ns per round-trip
+    Time taken:   0.1057 seconds
+    Throughput:   94.62 Million msg/sec
+    Latency:      10.6 ns per round-trip
 
 [2] Zero-Copy (In-Place reserve/commit):
-    Time taken:   0.0276 seconds
-    Throughput:   362.55 Million msg/sec
-    Latency:      2.8 ns per round-trip
+    Time taken:   0.0270 seconds
+    Throughput:   369.72 Million msg/sec
+    Latency:      2.7 ns per round-trip
 
 =========================================================
 </pre></details>

@@ -10,13 +10,13 @@
 ========================================================================
 
 [1] Single-Copy (memcpy):
-    Time taken:   0.1050 seconds
-    Throughput:   95.20 Million msg/sec
-    Latency:      10.5 ns per round-trip
+    Time taken:   0.1057 seconds
+    Throughput:   94.62 Million msg/sec
+    Latency:      10.6 ns per round-trip
 
 [2] Zero-Copy (In-Place reserve/commit):
-    Time taken:   0.0276 seconds
-    Throughput:   362.55 Million msg/sec
-    Latency:      2.8 ns per round-trip
+    Time taken:   0.0270 seconds
+    Throughput:   369.72 Million msg/sec
+    Latency:      2.7 ns per round-trip
 
 =========================================================
