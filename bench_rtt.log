@@ -1,0 +1,21 @@
+========================================================================
+  Cross-Core Ping-Pong RTT Benchmark (Zero-Copy Dual-Queue SDK)         
+  Warmup: 10000 RTTs | Measured: 500000 RTTs (64B Slot)       
+------------------------------------------------------------------------
+  [System Environment]
+    CPU Model:    INTEL(R) XEON(R) PLATINUM 8573C (4 logical cores)
+    Pinned Cores: Ping -> Core 0 | Pong -> Core 1
+    OS & Kernel:  Ubuntu 26.04.1 LTS (Linux 7.0.0-1020-azure x86_64)
+    Compiler:     GCC 15.2.0
+========================================================================
+
+  Latency Percentile   |   Full RTT (ns)   |   One-Way IPC (RTT/2, ns)
+  ----------------------------------------------------------------------
+  Min                  |           44.0 ns |               22.0 ns
+  Mean                 |           81.5 ns |               40.7 ns
+  p50  (Median)        |           79.0 ns |               39.5 ns
+  p90                  |           88.0 ns |               44.0 ns
+  p99                  |          110.0 ns |               55.0 ns
+  p99.9                |          202.0 ns |              101.0 ns
+  Max  (Tail Jitter)   |       206558.0 ns |           103279.0 ns
+========================================================================

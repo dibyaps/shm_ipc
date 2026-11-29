@@ -3,20 +3,20 @@
   Iterations: 10000000 messages (52 bytes each)                
 ------------------------------------------------------------------------
   [System Environment]
-    CPU Model:    AMD EPYC 7763 64-Core Processor (4 logical cores)
+    CPU Model:    INTEL(R) XEON(R) PLATINUM 8573C (4 logical cores)
     OS & Kernel:  Ubuntu 26.04.1 LTS (Linux 7.0.0-1020-azure x86_64)
     Architecture: x86_64 | Cache Line: 64 bytes
     Compiler:     GCC 15.2.0
 ========================================================================
 
 [1] Single-Copy (memcpy):
-    Time taken:   0.1057 seconds
-    Throughput:   94.62 Million msg/sec
-    Latency:      10.6 ns per round-trip
+    Time taken:   0.0694 seconds
+    Throughput:   144.19 Million msg/sec
+    Latency:      6.9 ns per round-trip
 
 [2] Zero-Copy (In-Place reserve/commit):
-    Time taken:   0.0270 seconds
-    Throughput:   369.72 Million msg/sec
-    Latency:      2.7 ns per round-trip
+    Time taken:   0.0205 seconds
+    Throughput:   488.68 Million msg/sec
+    Latency:      2.0 ns per round-trip
 
 =========================================================
