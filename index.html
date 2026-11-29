@@ -275,26 +275,26 @@
                 Lock-Free SPSC Shared Memory Ring Buffer & High-Level SDK Verification Suite
             </div>
         </div>
-        <div class="badge-live">● 21/21 TESTS PASSING (100%)</div>
+        <div class="badge-live">● 25/25 TESTS PASSING</div>
     </div>
 
     <!-- Metric KPI Cards -->
     <div class="cards">
         <div class="card info">
             <div class="title">Total Tests</div>
-            <div class="num">21</div>
+            <div class="num">25</div>
         </div>
         <div class="card success">
             <div class="title">Passed</div>
-            <div class="num">21</div>
+            <div class="num">25</div>
         </div>
         <div class="card purple">
             <div class="title">Zero-Copy Speedup</div>
-            <div class="num">3.7x ⚡</div>
+            <div class="num">3.3x ⚡</div>
         </div>
         <div class="card info">
             <div class="title">Total Runtime</div>
-            <div class="num">0.063s</div>
+            <div class="num">0.062s</div>
         </div>
     </div>
 
@@ -304,14 +304,14 @@
         <div class="bench-grid">
             <div class="bench-card">
                 <div class="metric-name">Single-Copy (Standard memcpy)</div>
-                <div class="metric-val">149.72 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
-                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>6.7 ns</strong> per message</div>
+                <div class="metric-val">138.99 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
+                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>7.2 ns</strong> per message</div>
             </div>
             <div class="bench-card highlight">
-                <div class="badge-speedup">3.7x FASTER</div>
+                <div class="badge-speedup">3.3x FASTER</div>
                 <div class="metric-name" style="color: var(--success);">Zero-Copy (reserve() & commit())</div>
-                <div class="metric-val" style="color: var(--success);">545.58 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
-                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>1.8 ns</strong> per message (0 copies)</div>
+                <div class="metric-val" style="color: var(--success);">455.78 <span style="font-size: 16px; font-weight: normal; color: var(--text-muted);">M msg/sec</span></div>
+                <div class="metric-sub">⏱️ Round-Trip Latency: <strong>2.2 ns</strong> per message (0 copies)</div>
             </div>
         </div>
     </div>
@@ -321,8 +321,8 @@
         <h3>🖥️ Hardware & Operating System Environment</h3>
         <div class="sys-grid">
             <div class="sys-item"><span class="k">Operating System:</span> <span class="v">Ubuntu 26.04.1 LTS</span></div>
-            <div class="sys-item"><span class="k">Linux Kernel:</span> <span class="v">Linux 7.0.0-1016-aws</span></div>
-            <div class="sys-item"><span class="k">CPU Model:</span> <span class="v">Intel(R) Xeon(R) 6975P-C</span></div>
+            <div class="sys-item"><span class="k">Linux Kernel:</span> <span class="v">Linux 7.0.0-1020-azure</span></div>
+            <div class="sys-item"><span class="k">CPU Model:</span> <span class="v">AMD EPYC 9V74 80-Core Processor</span></div>
             <div class="sys-item"><span class="k">Logical Cores:</span> <span class="v">4 cores (x86_64)</span></div>
             <div class="sys-item"><span class="k">Cache Line Sizing:</span> <span class="v">64 bytes (0 False Sharing)</span></div>
             <div class="sys-item"><span class="k">Compiler Build:</span> <span class="v">g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0</span></div>
@@ -448,6 +448,62 @@
                 <div class="detail-block">
                     <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
                     <div class="detail-content">Process virtual address pointer transferred in CPU registers without making duplicate kernel syscalls.</div>
+                </div>
+            </div>
+        </div>
+            
+        <div class="test-card" data-category="POSIX Shared Memory" data-search="shmregiontest.createthrowseexistifalreadyexists ensures shmregion::create() uses o_excl and throws eexist rather than clobbering an active or stale /dev/shm segment. shm_open(o_creat | o_excl | o_rdwr) fails atomically with eexist if channel already exists.">
+            <div class="test-header" onclick="toggleDetails(this)">
+                <div class="test-left">
+                    <span class="test-status">PASSED</span>
+                    <span class="test-name">ShmRegionTest.CreateThrowsEExistIfAlreadyExists</span>
+                    <span class="test-tag" style="color: #238636; border-color: #238636; background: #2386361a;">POSIX Shared Memory</span>
+                </div>
+                <div class="test-right">
+                    <span class="test-time">0.s</span>
+                    <span class="test-toggle">Details <span class="arrow">▼</span></span>
+                </div>
+            </div>
+            <div class="test-details">
+                <div class="detail-block">
+                    <div class="detail-label">🎯 What This Actually Tests</div>
+                    <div class="detail-content">Ensures ShmRegion::create() uses O_EXCL and throws EEXIST rather than clobbering an active or stale /dev/shm segment.</div>
+                </div>
+                <div class="detail-block">
+                    <div class="detail-label">🛡️ Low-Level Invariant Enforced</div>
+                    <div class="detail-content"><code>shm_open(O_CREAT | O_EXCL | O_RDWR) fails atomically with EEXIST if channel already exists.</code></div>
+                </div>
+                <div class="detail-block">
+                    <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
+                    <div class="detail-content">Kernel tmpfs atomic dentry creation prevents race conditions between two competing producers.</div>
+                </div>
+            </div>
+        </div>
+            
+        <div class="test-card" data-category="POSIX Shared Memory" data-search="shmregiontest.createorreplacecleansupstalesegment simulates an orphaned /dev/shm segment left by a crashed producer and verifies create_or_replace() safely unlinks and recreates it. normal create() refuses to overwrite stale shm; create_or_replace() explicitly unlinks and re-initializes exclusively.">
+            <div class="test-header" onclick="toggleDetails(this)">
+                <div class="test-left">
+                    <span class="test-status">PASSED</span>
+                    <span class="test-name">ShmRegionTest.CreateOrReplaceCleansUpStaleSegment</span>
+                    <span class="test-tag" style="color: #238636; border-color: #238636; background: #2386361a;">POSIX Shared Memory</span>
+                </div>
+                <div class="test-right">
+                    <span class="test-time">0.s</span>
+                    <span class="test-toggle">Details <span class="arrow">▼</span></span>
+                </div>
+            </div>
+            <div class="test-details">
+                <div class="detail-block">
+                    <div class="detail-label">🎯 What This Actually Tests</div>
+                    <div class="detail-content">Simulates an orphaned /dev/shm segment left by a crashed producer and verifies create_or_replace() safely unlinks and recreates it.</div>
+                </div>
+                <div class="detail-block">
+                    <div class="detail-label">🛡️ Low-Level Invariant Enforced</div>
+                    <div class="detail-content"><code>Normal create() refuses to overwrite stale SHM; create_or_replace() explicitly unlinks and re-initializes exclusively.</code></div>
+                </div>
+                <div class="detail-block">
+                    <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
+                    <div class="detail-content">Kernel shm_unlink detaches stale tmpfs inode before allocating fresh physical RAM frames.</div>
                 </div>
             </div>
         </div>
@@ -628,7 +684,7 @@
                     <span class="test-tag" style="color: #bc8cff; border-color: #bc8cff; background: #bc8cff1a;">Concurrency</span>
                 </div>
                 <div class="test-right">
-                    <span class="test-time">0.001s</span>
+                    <span class="test-time">0.003s</span>
                     <span class="test-toggle">Details <span class="arrow">▼</span></span>
                 </div>
             </div>
@@ -908,7 +964,7 @@
                     <span class="test-tag" style="color: #3fb950; border-color: #3fb950; background: #3fb9501a;">Guaranteed Delivery</span>
                 </div>
                 <div class="test-right">
-                    <span class="test-time">0.01s</span>
+                    <span class="test-time">0.005s</span>
                     <span class="test-toggle">Details <span class="arrow">▼</span></span>
                 </div>
             </div>
@@ -928,6 +984,62 @@
             </div>
         </div>
             
+        <div class="test-card" data-category="SDK Architecture" data-search="sdktest.duplicateproducerthrowseexist verifies constructing a second ipc::producer on an already active channel throws std::system_error (eexist) via o_excl. strictly enforces single-producer ownership on a named channel at the os file descriptor level.">
+            <div class="test-header" onclick="toggleDetails(this)">
+                <div class="test-left">
+                    <span class="test-status">PASSED</span>
+                    <span class="test-name">SDKTest.DuplicateProducerThrowsEExist</span>
+                    <span class="test-tag" style="color: #238636; border-color: #238636; background: #2386361a;">SDK Architecture</span>
+                </div>
+                <div class="test-right">
+                    <span class="test-time">0.s</span>
+                    <span class="test-toggle">Details <span class="arrow">▼</span></span>
+                </div>
+            </div>
+            <div class="test-details">
+                <div class="detail-block">
+                    <div class="detail-label">🎯 What This Actually Tests</div>
+                    <div class="detail-content">Verifies constructing a second ipc::Producer on an already active channel throws std::system_error (EEXIST) via O_EXCL.</div>
+                </div>
+                <div class="detail-block">
+                    <div class="detail-label">🛡️ Low-Level Invariant Enforced</div>
+                    <div class="detail-content"><code>Strictly enforces Single-Producer ownership on a named channel at the OS file descriptor level.</code></div>
+                </div>
+                <div class="detail-block">
+                    <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
+                    <div class="detail-content">Kernel O_EXCL guarantees atomic exclusivity so two producers cannot corrupt IPCHeader.</div>
+                </div>
+            </div>
+        </div>
+            
+        <div class="test-card" data-category="Zero-Copy" data-search="sdktest.abortedreservedoesnotdriftsequence calls producer.reserve() without commit(), then reserves and commits a valid message—verifying zero sequence id gaps. seq_ advances strictly inside commit(), keeping sequence numbers gap-free across aborted reservations.">
+            <div class="test-header" onclick="toggleDetails(this)">
+                <div class="test-left">
+                    <span class="test-status">PASSED</span>
+                    <span class="test-name">SDKTest.AbortedReserveDoesNotDriftSequence</span>
+                    <span class="test-tag" style="color: #3fb950; border-color: #3fb950; background: #3fb9501a;">Zero-Copy</span>
+                </div>
+                <div class="test-right">
+                    <span class="test-time">0.s</span>
+                    <span class="test-toggle">Details <span class="arrow">▼</span></span>
+                </div>
+            </div>
+            <div class="test-details">
+                <div class="detail-block">
+                    <div class="detail-label">🎯 What This Actually Tests</div>
+                    <div class="detail-content">Calls producer.reserve() without commit(), then reserves and commits a valid message—verifying zero sequence ID gaps.</div>
+                </div>
+                <div class="detail-block">
+                    <div class="detail-label">🛡️ Low-Level Invariant Enforced</div>
+                    <div class="detail-content"><code>seq_ advances strictly inside commit(), keeping sequence numbers gap-free across aborted reservations.</code></div>
+                </div>
+                <div class="detail-block">
+                    <div class="detail-label">⚙️ Hardware / Kernel Mechanism</div>
+                    <div class="detail-content">write_index remains unchanged on uncommitted reserve(), allowing immediate safe slot reuse.</div>
+                </div>
+            </div>
+        </div>
+            
     <!-- Raw Benchmark Log Collapsible -->
     <details class="raw-log">
         <summary>📄 View Full Terminal Benchmark Log</summary>
@@ -936,21 +1048,21 @@
   Iterations: 10000000 messages (52 bytes each)                
 ------------------------------------------------------------------------
   [System Environment]
-    CPU Model:    Intel(R) Xeon(R) 6975P-C (4 logical cores)
-    OS & Kernel:  Ubuntu 26.04.1 LTS (Linux 7.0.0-1016-aws x86_64)
+    CPU Model:    AMD EPYC 9V74 80-Core Processor (4 logical cores)
+    OS & Kernel:  Ubuntu 26.04.1 LTS (Linux 7.0.0-1020-azure x86_64)
     Architecture: x86_64 | Cache Line: 64 bytes
     Compiler:     GCC 15.2.0
 ========================================================================
 
 [1] Single-Copy (memcpy):
-    Time taken:   0.0668 seconds
-    Throughput:   149.72 Million msg/sec
-    Latency:      6.7 ns per round-trip
+    Time taken:   0.0719 seconds
+    Throughput:   138.99 Million msg/sec
+    Latency:      7.2 ns per round-trip
 
 [2] Zero-Copy (In-Place reserve/commit):
-    Time taken:   0.0183 seconds
-    Throughput:   545.58 Million msg/sec
-    Latency:      1.8 ns per round-trip
+    Time taken:   0.0219 seconds
+    Throughput:   455.78 Million msg/sec
+    Latency:      2.2 ns per round-trip
 
 =========================================================
 </pre>

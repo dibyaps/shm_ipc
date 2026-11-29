@@ -1,19 +1,23 @@
 Running main() from ./googletest/src/gtest_main.cc
-[==========] Running 21 tests from 4 test suites.
+[==========] Running 25 tests from 4 test suites.
 [----------] Global test environment set-up.
 [----------] 1 test from MemoryLayoutTest
 [ RUN      ] MemoryLayoutTest.CacheLineAlignmentAndSizes
 [       OK ] MemoryLayoutTest.CacheLineAlignmentAndSizes (0 ms)
 [----------] 1 test from MemoryLayoutTest (0 ms total)
 
-[----------] 3 tests from ShmRegionTest
+[----------] 5 tests from ShmRegionTest
 [ RUN      ] ShmRegionTest.CreateAndMapSuccessfully
 [       OK ] ShmRegionTest.CreateAndMapSuccessfully (0 ms)
 [ RUN      ] ShmRegionTest.OpenNonExistentThrows
 [       OK ] ShmRegionTest.OpenNonExistentThrows (0 ms)
 [ RUN      ] ShmRegionTest.MoveConstructorTransfersOwnership
 [       OK ] ShmRegionTest.MoveConstructorTransfersOwnership (0 ms)
-[----------] 3 tests from ShmRegionTest (0 ms total)
+[ RUN      ] ShmRegionTest.CreateThrowsEExistIfAlreadyExists
+[       OK ] ShmRegionTest.CreateThrowsEExistIfAlreadyExists (0 ms)
+[ RUN      ] ShmRegionTest.CreateOrReplaceCleansUpStaleSegment
+[       OK ] ShmRegionTest.CreateOrReplaceCleansUpStaleSegment (0 ms)
+[----------] 5 tests from ShmRegionTest (0 ms total)
 
 [----------] 7 tests from RingBufferTest
 [ RUN      ] RingBufferTest.EmptyQueueReturnsFalse
@@ -29,10 +33,10 @@ Running main() from ./googletest/src/gtest_main.cc
 [ RUN      ] RingBufferTest.OversizedPayloadClampedGracefully
 [       OK ] RingBufferTest.OversizedPayloadClampedGracefully (0 ms)
 [ RUN      ] RingBufferTest.ConcurrentSPSCStress500K
-[       OK ] RingBufferTest.ConcurrentSPSCStress500K (1 ms)
-[----------] 7 tests from RingBufferTest (2 ms total)
+[       OK ] RingBufferTest.ConcurrentSPSCStress500K (3 ms)
+[----------] 7 tests from RingBufferTest (4 ms total)
 
-[----------] 10 tests from SDKTest
+[----------] 12 tests from SDKTest
 [ RUN      ] SDKTest.ConsumerFailsIfProducerDoesNotExist
 [       OK ] SDKTest.ConsumerFailsIfProducerDoesNotExist (0 ms)
 [ RUN      ] SDKTest.StandardSendReceive
@@ -52,9 +56,13 @@ Running main() from ./googletest/src/gtest_main.cc
 [ RUN      ] SDKTest.ScenarioTrySendNonBlockingBackpressure
 [       OK ] SDKTest.ScenarioTrySendNonBlockingBackpressure (0 ms)
 [ RUN      ] SDKTest.ScenarioBlockingSendGuaranteedDeliveryConcurrent
-[       OK ] SDKTest.ScenarioBlockingSendGuaranteedDeliveryConcurrent (10 ms)
-[----------] 10 tests from SDKTest (61 ms total)
+[       OK ] SDKTest.ScenarioBlockingSendGuaranteedDeliveryConcurrent (5 ms)
+[ RUN      ] SDKTest.DuplicateProducerThrowsEExist
+[       OK ] SDKTest.DuplicateProducerThrowsEExist (0 ms)
+[ RUN      ] SDKTest.AbortedReserveDoesNotDriftSequence
+[       OK ] SDKTest.AbortedReserveDoesNotDriftSequence (0 ms)
+[----------] 12 tests from SDKTest (58 ms total)
 
 [----------] Global test environment tear-down
-[==========] 21 tests from 4 test suites ran. (63 ms total)
-[  PASSED  ] 21 tests.
+[==========] 25 tests from 4 test suites ran. (62 ms total)
+[  PASSED  ] 25 tests.
