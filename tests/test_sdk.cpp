@@ -324,3 +324,38 @@ TEST_F(SDKTest, ScenarioBlockingSendGuaranteedDeliveryConcurrent) {
         ASSERT_EQ(received_values[i], i) << "Sequence mismatch at index " << i;
     }
 }
+
+// 11. Duplicate Producer on the same channel is blocked by O_EXCL
+TEST_F(SDKTest, DuplicateProducerThrowsEExist) {
+    ipc::Producer p1(channel_name);
+    EXPECT_THROW({
+        ipc::Producer p2(channel_name);
+    }, std::system_error);
+}
+
+// 12. Aborted reserve() without commit() must not drift sequence IDs
+TEST_F(SDKTest, AbortedReserveDoesNotDriftSequence) {
+    ipc::Producer producer(channel_name);
+    ipc::Consumer consumer(channel_name);
+
+    // Reserve a slot, write to it, but abort (never call commit())
+    Slot* aborted = producer.reserve();
+    ASSERT_NE(aborted, nullptr);
+    aborted->len = 4;
+    EXPECT_EQ(producer.sequence(), 0ULL);
+
+    // Reserve again and commit: sequence ID must still start at 0 with zero gaps
+    Slot* valid = producer.reserve();
+    ASSERT_NE(valid, nullptr);
+    valid->len = 8;
+    *reinterpret_cast<uint64_t*>(valid->payload) = 12345ULL;
+    producer.commit();
+
+    EXPECT_EQ(producer.sequence(), 1ULL);
+
+    const Slot* peeked = consumer.peek();
+    ASSERT_NE(peeked, nullptr);
+    EXPECT_EQ(peeked->seq, 0ULL);
+    EXPECT_EQ(*reinterpret_cast<const uint64_t*>(peeked->payload), 12345ULL);
+    consumer.commit();
+}
