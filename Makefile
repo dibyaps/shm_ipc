@@ -39,6 +39,7 @@ TARGETS = $(BUILD_DIR)/writer $(BUILD_DIR)/reader
 TEST_TARGET = $(BUILD_DIR)/unit_tests
 BENCH_TARGET = $(BUILD_DIR)/bench_zerocopy
 BENCH_APIS_TARGET = $(BUILD_DIR)/bench_producer_apis
+BENCH_RTT_TARGET = $(BUILD_DIR)/bench_cross_core_rtt
 
 # All test sources combined into the test binary
 TEST_SRCS = $(TEST_DIR)/test_layout.cpp \
@@ -65,6 +66,9 @@ $(BENCH_TARGET): $(BENCH_DIR)/bench_zerocopy.cpp
 $(BENCH_APIS_TARGET): $(BENCH_DIR)/bench_producer_apis.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS)
 
+$(BENCH_RTT_TARGET): $(BENCH_DIR)/bench_cross_core_rtt.cpp
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS) -lpthread
+
 # Google Test unified runner
 $(TEST_TARGET): $(TEST_SRCS)
 	$(CXX) $(CXXFLAGS) $(TEST_SRCS) -o $@ $(LDFLAGS) -lgtest -lgtest_main -lpthread
@@ -84,7 +88,12 @@ bench-apis: directories $(BENCH_APIS_TARGET)
 	@echo "--- Running Producer APIs Head-to-Head Benchmark ---"
 	@./$(BENCH_APIS_TARGET)
 
+bench-rtt: directories $(BENCH_RTT_TARGET)
+	@echo "--- Running Cross-Core Ping-Pong RTT Benchmark ---"
+	@./$(BENCH_RTT_TARGET) | tee $(REPORT_DIR)/bench_rtt.log
+	@echo "--- RTT Benchmark saved to $(REPORT_DIR)/bench_rtt.log ---"
+
 clean:
 	rm -rf $(BUILD_DIR) $(REPORT_DIR)
 
-.PHONY: all directories clean test bench
+.PHONY: all directories clean test bench bench-apis bench-rtt
