@@ -44,6 +44,7 @@ jobs:
             dnf install -y gcc-c++ make gtest-devel glibc-devel python3 &&
             make all &&
             make bench &&
+            make bench-rtt &&
             make test
             "
 
@@ -55,6 +56,7 @@ jobs:
           sudo apt-get install -y libgtest-dev build-essential python3
           make all
           make bench
+          make bench-rtt
           make test
 
       # Publish test and benchmark summary directly to the GitHub Actions run page

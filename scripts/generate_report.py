@@ -76,11 +76,11 @@ def get_system_info():
 def parse_benchmark_log(log_path):
     """Parse Single-Copy vs Zero-Copy metrics from reports/bench_run.log."""
     res = {
-        "single_copy_throughput": "59.68",
-        "single_copy_latency": "16.8",
-        "zero_copy_throughput": "164.20",
-        "zero_copy_latency": "6.1",
-        "speedup": "2.7x",
+        "single_copy_throughput": "N/A",
+        "single_copy_latency": "N/A",
+        "zero_copy_throughput": "N/A",
+        "zero_copy_latency": "N/A",
+        "speedup": "N/A",
         "raw": "",
     }
     if not os.path.exists(log_path):
@@ -115,6 +115,42 @@ def parse_benchmark_log(log_path):
             zc = float(res["zero_copy_latency"])
             if zc > 0:
                 res["speedup"] = f"{sc / zc:.1f}x"
+    except Exception:
+        pass
+
+    return res
+
+
+def parse_rtt_log(log_path):
+    """Parse Cross-Core Ping-Pong RTT percentiles from reports/bench_rtt.log."""
+    res = {
+        "available": False,
+        "pinned_cores": "",
+        "rows": [],
+        "p50_oneway": "N/A",
+        "p99_oneway": "N/A",
+        "raw": "",
+    }
+    if not os.path.exists(log_path):
+        return res
+
+    try:
+        with open(log_path, "r", encoding="utf-8") as f:
+            content = f.read()
+            res["raw"] = content
+            for line in content.splitlines():
+                if "Pinned Cores:" in line:
+                    res["pinned_cores"] = line.split("Pinned Cores:", 1)[1].strip()
+                elif "|" in line and "ns" in line and "Full RTT" not in line:
+                    parts = [p.strip() for p in line.split("|")]
+                    if len(parts) == 3:
+                        label, full_rtt, one_way = parts
+                        res["rows"].append((label, full_rtt, one_way))
+                        if label.startswith("p50"):
+                            res["p50_oneway"] = one_way
+                        elif label.startswith("p99 "):
+                            res["p99_oneway"] = one_way
+            res["available"] = len(res["rows"]) > 0
     except Exception:
         pass
 
@@ -166,6 +202,7 @@ def generate_reports():
     xml_path = "reports/test_report.xml"
     html_path = "reports/index.html"
     bench_log_path = "reports/bench_run.log"
+    rtt_log_path = "reports/bench_rtt.log"
     template_path = os.path.join(SCRIPT_DIR, "report_template.html")
 
     if not os.path.exists(xml_path):
@@ -175,6 +212,7 @@ def generate_reports():
     test_metadata = load_test_metadata()
     sys_info = get_system_info()
     bench_data = parse_benchmark_log(bench_log_path)
+    rtt_data = parse_rtt_log(rtt_log_path)
 
     tree = ET.parse(xml_path)
     root = tree.getroot()
@@ -217,12 +255,39 @@ def generate_reports():
         for c in sorted_categories
     )
 
+    rtt_section_html = ""
+    if rtt_data["available"]:
+        rtt_rows = "".join(
+            f"<tr><td>{html_lib.escape(lbl)}</td>"
+            f"<td style='font-family:monospace;'>{html_lib.escape(full)}</td>"
+            f"<td style='font-family:monospace; color:var(--accent); font-weight:600;'>{html_lib.escape(oneway)}</td></tr>"
+            for lbl, full, oneway in rtt_data["rows"]
+        )
+        cores_note = f" ({html_lib.escape(rtt_data['pinned_cores'])})" if rtt_data["pinned_cores"] else ""
+        rtt_section_html = f"""
+        <div style="margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px;">
+            <div style="font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 10px;">
+                📡 Cross-Core Ping-Pong RTT Percentiles{cores_note}
+            </div>
+            <table style="width:100%; border-collapse:collapse; font-size:13px; background:#0d1117; border:1px solid var(--border); border-radius:6px; overflow:hidden;">
+                <thead>
+                    <tr style="background:#21262d; color:var(--text-muted); text-align:left;">
+                        <th style="padding:8px 12px;">Percentile</th>
+                        <th style="padding:8px 12px;">Full RTT (ns)</th>
+                        <th style="padding:8px 12px;">One-Way IPC (RTT/2)</th>
+                    </tr>
+                </thead>
+                <tbody>{rtt_rows}</tbody>
+            </table>
+        </div>"""
+
     raw_bench_html = ""
-    if bench_data["raw"]:
+    if bench_data["raw"] or rtt_data["raw"]:
+        combined_raw = "\n\n".join(x for x in [bench_data["raw"], rtt_data["raw"]] if x)
         raw_bench_html = (
             '<details class="raw-log">'
-            "<summary>📄 View Full Terminal Benchmark Log</summary>"
-            f"<pre>{html_lib.escape(bench_data['raw'])}</pre>"
+            "<summary>📄 View Full Terminal Benchmark Logs</summary>"
+            f"<pre>{html_lib.escape(combined_raw)}</pre>"
             "</details>"
         )
 
@@ -238,6 +303,7 @@ def generate_reports():
         "__SINGLE_COPY_LATENCY__": html_lib.escape(bench_data["single_copy_latency"]),
         "__ZERO_COPY_THROUGHPUT__": html_lib.escape(bench_data["zero_copy_throughput"]),
         "__ZERO_COPY_LATENCY__": html_lib.escape(bench_data["zero_copy_latency"]),
+        "__RTT_BENCH_SECTION__": rtt_section_html,
         "__DISTRO__": html_lib.escape(sys_info["distro"]),
         "__OS__": html_lib.escape(sys_info["os"]),
         "__CPU_MODEL__": html_lib.escape(sys_info["cpu_model"]),
@@ -279,6 +345,7 @@ def generate_reports():
 - **Zero-Copy Throughput:** `{bench_data['zero_copy_throughput']} Million msg/sec` (Latency: `{bench_data['zero_copy_latency']} ns`)
 - **Single-Copy Throughput:** `{bench_data['single_copy_throughput']} Million msg/sec` (Latency: `{bench_data['single_copy_latency']} ns`)
 - **Speedup:** `{bench_data['speedup']} ⚡`
+- **Cross-Core Ping-Pong (One-Way):** `p50 = {rtt_data['p50_oneway']}`, `p99 = {rtt_data['p99_oneway']}`
 
 #### Test Suite Breakdown:
 | Suite | Test Case | Category | Status | Time |
