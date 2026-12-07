@@ -42,24 +42,46 @@ Tested across 10,000,000 iterations (52-byte payload, 1,024-slot ring) on local 
 
 ## Architectural Features
 
+```mermaid
+flowchart LR
+    subgraph P["Producer Process (Core 0)"]
+        P_API["ipc::Producer\nreserve() / commit()\ntry_send() / send()"]
+    end
+
+    subgraph SHM["POSIX Shared Memory (/dev/shm) — 65,728 Bytes"]
+        direction TB
+        subgraph HDR["IPCHeader (192B, Cache-Line Isolated)"]
+            CL0["Cache Line 0 (64B)\natomic write_index + cached_read_index"]
+            CL1["Cache Line 1 (64B)\natomic read_index + cached_write_index"]
+            CL2["Cache Line 2 (64B)\natomic futex_word (0=Awake, 1=Sleeping)"]
+        end
+        subgraph RING["Slot Ring (1024 x 64B Cache-Aligned Slots)"]
+            S0["Slot 0: seq(8B) | len(4B) | payload(52B)"]
+            SN["Slot 1..1023: seq(8B) | len(4B) | payload(52B)"]
+        end
+    end
+
+    subgraph C["Consumer Process (Core 1)"]
+        C_API["ipc::Consumer\npeek() / commit()\ntry_receive() / receive()"]
+    end
+
+    P_API -->|"store(release)"| CL0
+    P_API -->|"in-place write (0-copy)"| RING
+    CL1 -.->|"acquire on full"| P_API
+    CL2 <-->|"SYS_futex WAIT / WAKE"| C_API
+    RING -->|"in-place peek (0-copy)"| C_API
+    C_API -->|"store(release)"| CL1
+    CL0 -.->|"acquire on empty"| C_API
 ```
-+-----------------------------------------------------------------------------------+
-|                        POSIX Shared Memory (/dev/shm)                             |
-|                                                                                   |
-|  +------------------------ IPCHeader (192 Bytes) ------------------------------+  |
-|  |  Cache Line 0 (64B)  |  std::atomic<uint64_t> write_index, cached_read     |  |
-|  |  Cache Line 1 (64B)  |  std::atomic<uint64_t> read_index, cached_write      |  |
-|  |  Cache Line 2 (64B)  |  std::atomic<uint32_t> futex_word (sync state)       |  |
-|  +-----------------------------------------------------------------------------+  |
-|                                                                                   |
-|  +------------------------ Slot Ring (1024 x 64B Slots) -----------------------+  |
-|  | Slot 0 (64B): [seq (8B) | len (4B) | payload (52B)]                         |  |
-|  | Slot 1 (64B): [seq (8B) | len (4B) | payload (52B)]                         |  |
-|  | ...                                                                         |  |
-|  | Slot 1023 (64B): [seq (8B) | len (4B) | payload (52B)]                      |  |
-|  +-----------------------------------------------------------------------------+  |
-+-----------------------------------------------------------------------------------+
-```
+
+#### Memory Layout (`IPCHeader` 192B + `Slot` 64B)
+
+| Offset | Cache Line | Struct / Field | Size | Owner / Purpose |
+| :--- | :---: | :--- | :---: | :--- |
+| `0x00` | **CL 0** (64B) | `write_index` + `cached_read_index` + pad | 64B | Producer-owned cache line (`alignas(64)`) |
+| `0x40` | **CL 1** (64B) | `read_index` + `cached_write_index` + pad | 64B | Consumer-owned cache line (`alignas(64)`) |
+| `0x80` | **CL 2** (64B) | `futex_word` + pad | 64B | Sleep/wake state (`0` = Awake, `1` = Sleeping) |
+| `0xC0+` | **CL 3..1026** | `Slot[0..1023]` (`seq` 8B \| `len` 4B \| `payload` 52B) | 64B × 1024 | Data ring (`65,536 B` total payload ring) |
 
 ### 1. Two-Phase In-Place Zero-Copy API
 * Eliminates intermediate `memcpy` calls.
